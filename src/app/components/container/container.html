@@ -1,0 +1,15 @@
+<div
+	class="mx-auto w-full px-4 sm:px-6 lg:px-8"
+	[ngClass]="{
+		'max-w-screen-sm': size() === 'sm',
+		'max-w-screen-md': size() === 'md',
+		'max-w-screen-lg': size() === 'lg',
+		'max-w-screen-xl': size() === 'xl',
+		'max-w-screen-2xl': size() === '2xl',
+		'max-w-full': size() === 'full',
+		'py-6 pb-8': compact(),
+		'py-8 pb-12 sm:py-10 sm:pb-14': !compact(),
+	}"
+>
+	<ng-content />
+</div>

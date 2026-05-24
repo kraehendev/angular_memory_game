@@ -1,0 +1,50 @@
+<section class="w-full">
+  @if (isLoading()) {
+    <p class="text-center text-slate-600">Preparing your memory board…</p>
+  } @else if (errorMessage(); as message) {
+    <p
+      class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-center text-red-700"
+      role="alert"
+    >
+      {{ message }}
+    </p>
+    <div class="mt-4 flex justify-center">
+      <button
+        type="button"
+        class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        (click)="resetGame()"
+      >
+        Try again
+      </button>
+    </div>
+  } @else if (tiles().length > 0) {
+    <div class="mb-4 flex flex-col items-center gap-3">
+      @if (isWon()) {
+        <p class="text-center text-lg font-semibold text-emerald-700">You matched every pair!</p>
+      }
+      <button
+        type="button"
+        class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        (click)="resetGame()"
+      >
+        New game
+      </button>
+    </div>
+
+    <div
+      class="mx-auto grid w-full max-w-5xl gap-2 sm:gap-3"
+      [style.grid-template-columns]="'repeat(' + boardColumns + ', minmax(0, 1fr))'"
+    >
+      @for (tile of tiles(); track tile.id) {
+        <app-tile
+          [tileId]="tile.id"
+          [symbol]="symbolFor(tile.id)"
+          [isRevealed]="isTileRevealed(tile.id)"
+          [isMatched]="matchedTileIds().has(tile.id)"
+          [isDisabled]="isTileDisabled(tile.id)"
+          (flip)="onTileFlip($event)"
+        />
+      }
+    </div>
+  }
+</section>
